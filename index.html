@@ -4,168 +4,251 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calculadora de calcio y fósforo en prematuros</title>
-<meta name="claude:search" content="Calculadora clínica de calcio, fósforo y vitamina D para recién nacidos prematuros. Suma aportes de leche, fortificante, nutrición parenteral y suplementos, y los compara con rangos ESPGHAN para prevenir la enfermedad ósea metabólica. Interpreta fosfatasa alcalina, PTH, calcio y fósforo séricos y sugiere qué agregar. Incluye fortificantes y fórmulas de prematuros disponibles en Chile (Similac, FM85, Enfamil, S-26, Nutriprem, Alprem, PreNAN). Fortificación, hidrolizadas, aporte de la leche por kg, día y toma, y dosis de gluconato de calcio, fosfato monopotásico y vitamina D.">
+<meta name="claude:search" content="Calculadora clínica de calcio, fósforo y vitamina D para recién nacidos prematuros. Suma aportes de leche, fortificante, nutrición parenteral y suplementos, los compara con rangos ESPGHAN para prevenir la enfermedad ósea metabólica y dice qué agregar en mL y gotas. Incluye fortificantes y fórmulas disponibles en Chile (FM85, Similac, Enfamil, S-26, Nutriprem, NAN Prematuros, NeoSure) e hidrolizadas.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#fafaf7;--sf:#fff;--tx:#1d1d1b;--mt:#66665f;--bd:#dcdcd4;--ac:#0f6e56;--ok:#1d7a3e;--lo:#b4531a;--hi:#a32d2d;--okb:#e3f3e8;--lob:#fbeadd;--hib:#f9e0e0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--sf:#222220;--tx:#ecece6;--mt:#a2a29a;--bd:#3a3a36;--ac:#4fc3a1;--ok:#6fd08c;--lo:#f0a46c;--hi:#f08a8a;--okb:#16301f;--lob:#3a2616;--hib:#3b1c1c}}
-:root[data-theme="dark"]{--bg:#171715;--sf:#222220;--tx:#ecece6;--mt:#a2a29a;--bd:#3a3a36;--ac:#4fc3a1;--ok:#6fd08c;--lo:#f0a46c;--hi:#f08a8a;--okb:#16301f;--lob:#3a2616;--hib:#3b1c1c}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+--bg:#eef3f0;--sf:#ffffff;--tx:#17211d;--mt:#5b6b64;--bd:#d6e0da;--ac:#0f6e56;--ac2:#0a4f3e;--acb:#e1f1ea;
+--ok:#18703d;--lo:#a9560f;--hi:#a32920;--okb:#e3f4e9;--lob:#fdf0df;--hib:#fbe6e3;--sh:0 1px 2px rgba(20,40,30,.06),0 4px 14px rgba(20,40,30,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111815;--sf:#1a2420;--tx:#e8f0ec;--mt:#9fb1a9;--bd:#2e3d37;--ac:#52c7a4;--ac2:#2f9c7e;--acb:#17332a;--ok:#74d493;--lo:#f2a766;--hi:#f29088;--okb:#16301f;--lob:#3a2816;--hib:#3b1d1b;--sh:none}}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:16px}
-h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 10px;color:var(--ac)}
-.sub{color:var(--mt);font-size:13px;margin:0 0 14px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;font-size:12px;color:var(--mt)}
-input,select{width:100%;margin-top:3px;padding:9px;font-size:16px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:700px;margin:0 auto;padding:0 14px 40px}
+.top{padding:22px 4px 10px}
+.top h1{font-size:25px;line-height:1.15;margin:0 0 6px;letter-spacing:-.3px}
+.top p{margin:0;color:var(--mt);font-size:15px}
+#err{background:var(--hib);color:var(--hi);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+#bar{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px 2px;margin:0 -2px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#bar a{flex:1;text-decoration:none;text-align:center;border-radius:12px;padding:6px 2px;font-size:12px;font-weight:700;line-height:1.25;color:var(--tx);border:1.5px solid var(--bd);background:var(--sf)}
+#bar a small{display:block;font-size:10.5px;font-weight:600;opacity:.8}
+#bar a.ok{background:var(--okb);border-color:transparent;color:var(--ok)}#bar a.lo{background:var(--lob);border-color:transparent;color:var(--lo)}#bar a.hi{background:var(--hib);border-color:transparent;color:var(--hi)}
+.step{background:var(--sf);border-radius:18px;padding:16px 16px 14px;margin:12px 0;box-shadow:var(--sh);border:1px solid var(--bd)}
+.step>h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 4px;letter-spacing:-.2px}
+.num{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:15px;font-weight:700}
+@media (prefers-color-scheme:dark){.num{color:#06251c}}
+.why{margin:0 0 12px;color:var(--mt);font-size:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .full{grid-column:1/-1}
-.res{border-radius:10px;padding:10px 12px;margin-bottom:8px}
-.res b{font-size:18px}.res small{display:block;color:var(--mt)}
-.ok{background:var(--okb)}.lo{background:var(--lob)}.hi{background:var(--hib)}
-.tag{font-weight:600;font-size:12px}.ok .tag{color:var(--ok)}.lo .tag{color:var(--lo)}.hi .tag{color:var(--hi)}
-.bar{position:relative;height:8px;background:var(--bd);border-radius:4px;margin:8px 0 2px}
-.bar i{position:absolute;top:0;bottom:0;background:var(--ok);opacity:.35;border-radius:4px}
-.bar u{position:absolute;top:-3px;width:4px;height:14px;background:var(--tx);border-radius:2px;text-decoration:none}
-ul{margin:6px 0 0;padding-left:18px;font-size:13px}li{margin-bottom:4px}
-.note{font-size:12px;color:var(--mt)}
-.lbl{font-size:12px;color:var(--mt)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.chips button{flex:1 1 auto;min-height:44px;padding:8px 10px;font:inherit;font-size:14px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);cursor:pointer;touch-action:manipulation}
-.chips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:600}
-#err{background:var(--hib);color:var(--hi);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
-.gap{background:var(--sf);border:2px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
-.gap h3{margin:0 0 2px;font-size:18px;color:var(--ac)}
-.gap .big{font-size:20px;font-weight:700;line-height:1.25;margin:2px 0 8px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mt)}
+input,select{width:100%;margin-top:5px;padding:11px 12px;font:inherit;font-size:17px;font-weight:500;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);min-height:46px}
+input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--ac) 35%,transparent);border-color:var(--ac)}
+.lbl{font-size:13px;font-weight:600;color:var(--mt)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{flex:1 1 auto;min-height:46px;padding:8px 12px;font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);cursor:pointer;touch-action:manipulation;text-align:center}
+.chips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+@media (prefers-color-scheme:dark){.chips button[aria-pressed=true]{color:#06251c}}
+.note{font-size:13px;color:var(--mt);margin:8px 0 0}
+.src{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:9px 12px;font-size:13px;margin-top:10px;background:var(--acb);color:var(--tx)}
+.src b{white-space:nowrap}.src.chk{background:var(--lob);color:var(--lo)}.src.ok b{color:var(--ok)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mini div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 6px;text-align:center}
+.mini b{display:block;font-size:19px}.mini span{font-size:11.5px;color:var(--mt)}
+details{margin-top:10px}
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ac);padding:10px 2px;min-height:44px;border-top:1px dashed var(--bd)}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--acb);font-weight:800}
+details[open]>summary::before{content:"−"}
+details .in{padding:2px 0 6px}
+.sub{font-size:13px;font-weight:700;color:var(--tx);margin:14px 0 6px}
+.res{border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg);border:1px solid var(--bd)}
+.res b{font-size:16px}.res small{display:block;color:var(--mt)}.tag{font-weight:700;font-size:12.5px}
+.res.ok{background:var(--okb);border-color:transparent}.res.lo{background:var(--lob);border-color:transparent}.res.hi{background:var(--hib);border-color:transparent}
+.res.ok .tag{color:var(--ok)}.res.lo .tag{color:var(--lo)}.res.hi .tag{color:var(--hi)}
+h3.rt{font-size:20px;margin:24px 4px 8px;letter-spacing:-.2px}
+.gz{background:var(--sf);border:1px solid var(--bd);border-left:6px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0;box-shadow:var(--sh)}
+.gz.ok{border-left-color:var(--ok)}.gz.lo{border-left-color:var(--lo)}.gz.hi{border-left-color:var(--hi)}
+.gz-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gz-n{font-weight:700;font-size:16px}
+.chip{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px}
+.chip.ok{background:var(--okb);color:var(--ok)}.chip.lo{background:var(--lob);color:var(--lo)}.chip.hi{background:var(--hib);color:var(--hi)}
+.gz-v{margin:4px 0 2px}.gz-v b{font-size:32px;letter-spacing:-1px;line-height:1.1}.gz-v span{color:var(--mt);font-size:14px}
+.track{position:relative;height:12px;border-radius:6px;background:var(--bd);margin:12px 0 4px}
+.track i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--ok);opacity:.38}
+.track u{position:absolute;top:-4px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:var(--tx);text-decoration:none;box-shadow:0 0 0 2px var(--sf)}
+.scale{position:relative;height:16px;font-size:11.5px;color:var(--mt)}
+.scale span{position:absolute;transform:translateX(-50%);top:0}
+.sent{margin:6px 0 0;font-size:14px}
+.ratio{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;font-weight:600}
+.ratio.ok{background:var(--okb);color:var(--ok)}.ratio.lo{background:var(--lob);color:var(--lo)}
+.hero{background:linear-gradient(160deg,var(--ac),var(--ac2));color:#fff;border-radius:20px;padding:16px 14px 14px;margin:14px 0;box-shadow:var(--sh)}
+.hero h3{margin:0 4px 2px;font-size:21px;letter-spacing:-.2px}
+.hero .lead{margin:0 4px 12px;font-size:14px;opacity:.92}
+.it{background:var(--sf);color:var(--tx);border-radius:14px;padding:12px 14px;margin:8px 0}
+.it .tt{font-size:13px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.4px}
+.it .bg{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin:2px 0}
+.it .sb{font-size:14.5px}.it .wy{font-size:13px;color:var(--mt);margin-top:4px}
+.it.none{background:var(--okb)}.it.none .tt{color:var(--ok)}
+.it.stop{background:var(--hib)}.it.stop .tt{color:var(--hi)}
+.hero .after{margin:10px 4px 0;font-size:13.5px;opacity:.95}
+.labs{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--sf);color:var(--tx);font-size:14px}
+.labs ul{margin:6px 0 0;padding-left:18px}.labs li{margin:2px 0}
+.follow{font-size:13.5px;color:var(--mt);margin:12px 4px 0}.follow ul{margin:4px 0 0;padding-left:18px}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:4px 14px;margin:10px 0}
+.panel>details{margin:0}.panel>details>summary{border-top:0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 5px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mt);font-weight:600}tr.t td{font-weight:700}
+.gap{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}
+.gap h3{margin:0;font-size:16px;color:var(--ac)}.gap .big{font-size:17px;font-weight:700;margin:2px 0 8px}
 .gap[data-s=ok] .big{color:var(--ok)}.gap[data-s=lo] .big{color:var(--lo)}.gap[data-s=hi] .big{color:var(--hi)}
-.gap table{font-size:14px}.gap td,.gap th{padding:8px 6px}
 .gap tr.hit td{background:var(--okb)}
-table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:4px 5px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mt);font-weight:500}tr.t td{font-weight:600}
+.bar{position:relative;height:8px;background:var(--bd);border-radius:4px;margin:8px 0 2px}.bar i{position:absolute;top:0;bottom:0;background:var(--ok);opacity:.35;border-radius:4px}.bar u{position:absolute;top:-3px;width:4px;height:14px;background:var(--tx);border-radius:2px}
+ul{margin:6px 0 0;padding-left:18px;font-size:14px}li{margin-bottom:4px}
+.foot{font-size:12.5px;color:var(--mt)}
+.foot p{margin:8px 0}
+@media (max-width:380px){.g2{grid-template-columns:1fr}.gz-v b{font-size:28px}}
 </style>
 </head>
 <body>
 <main>
-<div id='err'>La calculadora no se pudo cargar. Abre este archivo directamente en Chrome o Safari. Si lo abriste desde WhatsApp, Gmail, Drive o una vista previa, guárdalo y ábrelo con el navegador, porque esas vistas bloquean JavaScript.</div>
-<h1>Calcio y fósforo en el prematuro</h1>
-<p class="sub">Apoyo para prevenir la enfermedad ósea metabólica. Suma aportes y los compara con rangos ESPGHAN.</p>
+<div id="err">La calculadora no se pudo cargar. Abre este archivo directamente en Chrome o Safari. Si lo abriste desde WhatsApp, Gmail, Drive o una vista previa, guárdalo y ábrelo con el navegador, porque esas vistas bloquean JavaScript.</div>
 
-<div class="card"><h2>1. Paciente y etapa</h2>
-<div class="g">
-<label>Peso (kg)<input id="w" type="number" step="0.01" value="1.2"></label>
-<label>Etapa nutricional<select id="stage">
+<header class="top">
+<h1>Calcio, fósforo y vitamina D en el prematuro</h1>
+<p>Completa los 2 primeros pasos y mira abajo si está cubierto y qué agregar.</p>
+</header>
+
+<nav id="bar" aria-label="Estado"></nav>
+
+<section class="step" id="s1">
+<h2><span class="num">1</span>Paciente</h2>
+<p class="why">El peso y la etapa definen el rango que se busca cubrir.</p>
+<div class="g2">
+<label>Peso (kg)<input id="w" type="number" step="0.01" inputmode="decimal" value="1.2"></label>
+<div class="full"><div class="lbl">Etapa nutricional</div><div class="chips" id="stagechips"></div>
+<select id="stage" hidden>
 <option value="pni">NP exclusiva, fase inicial</option>
 <option value="png">NP estable, crecimiento</option>
-<option value="ent" selected>Enteral completa</option></select></label>
-</div></div>
+<option value="ent" selected>Enteral completa</option></select></div>
+</div></section>
 
-<div class="card"><h2>2. Aporte enteral</h2>
-<div class="g">
-<label class="full">Leche o producto (por 100 mL, ya preparado)<select id="milk">
+<section class="step" id="s2">
+<h2><span class="num">2</span>Leche</h2>
+<p class="why">Elige lo que recibe. Los aportes por 100 mL se cargan solos.</p>
+<div class="g2">
+<label class="full">Leche o producto<select id="milk">
 <optgroup label="Leche materna">
 <option value="24.8,12.8,2">Leche materna de prematuro sin fortificar</option></optgroup>
-<optgroup label="Leche materna + fortificante (Chile)">
-<option value='F:sim'>LM + Similac Fortificante</option>
+<optgroup label="Leche materna + fortificante">
 <option value='F:fm85' selected>LM + FM85 (Nestlé)</option>
+<option value='F:sim'>LM + Similac Fortificante</option>
 <option value='F:enf'>LM + Enfamil Fortificante polvo</option>
+<option value='F:enl'>LM + Enfamil Fortificante líquido</option>
 <option value='F:s26'>LM + S-26 Gold HMF</option>
-<option value='F:nut'>LM + Nutriprem</option>
-<option value='F:enl'>LM + Enfamil Fortificante líquido</option></optgroup>
+<option value='F:nut'>LM + Nutriprem</option></optgroup>
 <optgroup label="Fórmula de prematuro extremo / alto requerimiento">
 <option value="183,101,160">Similac Special Care 30 (101 kcal)</option>
 <option value="146,81,120">Similac Special Care 24 (81 kcal)</option>
 <option value="116,77,148">Alprem (80 kcal)</option></optgroup>
-<optgroup label="Fórmula de prematuro">
-<option value="125,73.4,124">PreNAN / NAN Prematuros</option>
-<option value="97,53,81">Enfamil Prematuros Premium</option></optgroup>
-<optgroup label="Fórmula de transición / post-alta">
-<option value="73,42,60">S-26 Gold Premgro</option>
-<option value="78,46,52">Similac NeoSure</option>
-<option value="73.3,43.3,84">SMA Gold Transición</option></optgroup>
-<optgroup label='Extensamente hidrolizadas (APLV, malabsorción)'>
+<optgroup label="Fórmula de prematuro (Chile)">
+<option value="80,46,52">NAN Prematuros (Nestlé Chile, 73 kcal)</option></optgroup>
+<optgroup label="Fórmula de transición o post-alta (Chile)">
+<option value="78,46,52">Similac NeoSure (Abbott)</option></optgroup>
+<optgroup label='Extensamente hidrolizadas'>
 <option value='H:alfare'>NAN Alfaré, fórmula nueva (Ca 500/100 g)</option>
 <option value='H:alfare2'>Alfaré, fórmula clásica (Ca 380/100 g)</option>
-<option value='H:pregest'>Pregestimil (Enfamil)</option>
-<option value='H:nutra'>Nutramigen LGG (Enfamil)</option>
 <option value='H:althera'>Althera clásica (Nestlé)</option>
 <option value='H:altheraH'>Althera HMO (Nestlé)</option>
+<option value='H:pregest'>Pregestimil (Enfamil)</option>
+<option value='H:nutra'>Nutramigen LGG (Enfamil)</option>
 <option value='H:rice'>Similac Rice HMO (Abbott, arroz)</option></optgroup>
-<optgroup label='Aminoacídicas (APLV múltiple, alergia severa)'>
+<optgroup label='Aminoacídicas'>
 <option value='H:neo'>Neocate LCP (Nutricia)</option>
 <option value='H:alfamino'>Alfamino (Nestlé)</option></optgroup>
-<option value="">Personalizado</option></select></label>
-<div class='full' id='lvlw'><div class='lbl'>Nivel de fortificación o concentración (toca para elegir)</div><div class='chips' id='lvlchips'></div><select id='lvl' style='display:none'></select></div>
-<label>Volumen (mL/kg/día)<input id="vol" type="number" value="150"></label>
-<label>Tomas de leche al día<input id='nf' type='number' value='8'></label>
-<label>Vitamina D en leche (UI/100 mL)<input id="mvd" type="number" value="128"></label>
-<label>Calcio (mg/100 mL)<input id="mca" type="number" value="85"></label>
-<label>Fósforo (mg/100 mL)<input id="mp" type="number" value="50"></label>
+<option value="">Personalizado (escribo los valores)</option></select></label>
+<div class='full' id='lvlw'><div class='lbl'>Nivel de fortificación o concentración</div><div class='chips' id='lvlchips'></div><select id='lvl' style='display:none'></select></div>
+<label>Volumen (mL/kg/día)<input id="vol" type="number" inputmode="decimal" value="150"></label>
+<label>Tomas de leche al día<input id='nf' type='number' inputmode="numeric" value='8'></label>
 </div>
+<div id="psrc"></div>
+<div class="mini" id="pmini"></div>
 <p class="note" id="pinfo"></p>
-<p class="note">Los fortificantes se calculan sobre leche materna de prematuro y las cifras son las de las guías chilenas (SOCHIPE 2016 y guía de neonatología cap. 52). Si usas otra concentración o un producto nuevo, elige Personalizado y verifica con la etiqueta vigente.</p></div>
+<details><summary>Ver o corregir los valores por 100 mL</summary><div class="in"><div class="g2">
+<label>Calcio (mg/100 mL)<input id="mca" type="number" inputmode="decimal" value="85"></label>
+<label>Fósforo (mg/100 mL)<input id="mp" type="number" inputmode="decimal" value="50"></label>
+<label>Vitamina D (UI/100 mL)<input id="mvd" type="number" inputmode="decimal" value="128"></label>
+</div><p class="note">Si cambias un valor, el producto pasa a "Personalizado". Úsalo si tu etiqueta es distinta.</p></div></details>
+</section>
 
-<div class="card"><h2>3. Nutrición parenteral</h2>
-<div class="g">
-<label>Gluconato de calcio 10% (mL/kg/día)<input id="pca" type="number" step="0.1" value="0"></label>
-<label>Ca elemental (mg/mL)<input id="pcae" type="number" step="0.1" value="9.3"></label>
-<label>Fosfato (mL/kg/día)<input id="pp" type="number" step="0.1" value="0"></label>
-<label>Fosfato (mmol/mL)<input id="ppm" type="number" step="0.1" value="1"></label>
-</div>
-<p class="note">Por defecto: glicerofosfato de sodio 1 mmol/mL. Ajusta si usas otra sal.</p></div>
-
-<div class='card'><h2>4. Suplementos que recibe</h2>
-<div class='g'>
-<label>Gluconato de calcio<input id='sca' type='number' step='0.1' value='0'></label>
+<section class="step" id="s3">
+<h2><span class="num">3</span>Lo que ya recibe <small style="font-weight:500;color:var(--mt);font-size:13px">(opcional)</small></h2>
+<p class="why">Si ya recibe suplementos o nutrición parenteral, se suman al aporte.</p>
+<details><summary>Suplementos de calcio, fósforo o vitamina D</summary><div class="in">
+<div class='g2'>
+<label>Gluconato de calcio<input id='sca' type='number' step='0.1' inputmode="decimal" value='0'></label>
 <label>Unidad<select id='uca'><option value='mg'>mg de calcio elemental/kg/día</option><option value='sal'>mg de gluconato al día</option><option value='ml'>mL por toma</option><option value='gt'>gotas por toma</option></select></label>
-<p class='note full' id='ecaq'></p>
-<label>Fosfato monopotásico<input id='sp' type='number' step='0.1' value='0'></label>
+<p class='note full' id='ecaq' style="margin:0"></p>
+<label>Fosfato monopotásico<input id='sp' type='number' step='0.1' inputmode="decimal" value='0'></label>
 <label>Unidad<select id='usp'><option value='mg'>mg de fósforo elemental/kg/día</option><option value='sal'>mg de fosfato monopotásico al día</option><option value='ml'>mL por toma</option><option value='gt'>gotas por toma</option></select></label>
-<p class='note full' id='espq'></p>
-<label>Vitamina D<input id='svd' type='number' value='0'></label>
+<p class='note full' id='espq' style="margin:0"></p>
+<label>Vitamina D<input id='svd' type='number' inputmode="decimal" value='0'></label>
 <label>Unidad<select id='usv'><option value='ui'>UI al día</option><option value='uikg'>UI/kg/día</option><option value='gt'>gotas por toma</option><option value='ml'>mL por toma</option></select></label>
-<p class='note full' id='esvq'></p>
-</div><p class='note'>Con mL o gotas se usan las concentraciones y las tomas de la sección 6. Abajo verás la conversión a mg elemental.</p></div>
+<p class='note full' id='esvq' style="margin:0"></p>
+</div><p class='note'>Con mL o gotas se usan las concentraciones del paso 5.</p></div></details>
+<details><summary>Nutrición parenteral</summary><div class="in"><div class="g2">
+<label>Gluconato de calcio 10% (mL/kg/día)<input id="pca" type="number" step="0.1" inputmode="decimal" value="0"></label>
+<label>Ca elemental (mg/mL)<input id="pcae" type="number" step="0.1" inputmode="decimal" value="9.3"></label>
+<label>Fosfato (mL/kg/día)<input id="pp" type="number" step="0.1" inputmode="decimal" value="0"></label>
+<label>Fosfato (mmol/mL)<input id="ppm" type="number" step="0.1" inputmode="decimal" value="1"></label>
+</div><p class="note">Por defecto: glicerofosfato de sodio 1 mmol/mL. Ajusta si usas otra sal.</p></div></details>
+</section>
 
-<div class='card'><h2>5. Laboratorio (opcional)</h2>
-<div class='g'>
-<label>Calcio sérico total (mg/dL)<input id='lca' type='number' step='0.1'></label>
-<label>Fósforo sérico (mg/dL)<input id='lph' type='number' step='0.1'></label>
-<label>Fosfatasa alcalina (UI/L)<input id='lal' type='number'></label>
-<label>PTH (pg/mL)<input id='lpt' type='number'></label>
-<label>25-OH vitamina D (ng/mL)<input id='lvd' type='number'></label>
-<label>Ca/creatinina urinaria (mg/mg)<input id='luc' type='number' step='0.01'></label>
-</div><p class='note'>Déjalos en blanco si no los tienes. Los umbrales son orientativos y los valores de referencia varían por laboratorio.</p></div>
-<div class='card'><h2>6. Presentación de tus suplementos</h2>
-<div class='g'>
-<label>Gluconato de calcio (% p/v)<input id='cpc' type='number' step='0.1' value='10'></label>
-<label>Fosfato monopotásico (% p/v)<input id='kpc' type='number' step='0.1' value='15'></label>
-<label>Gotas por mL (soluciones)<input id='gml' type='number' value='20'></label>
-<label>Tomas al día<input id='dos' type='number' value='4'></label>
-<label>Vitamina D (UI/gota)<input id='vdg' type='number' value='0'></label>
-<label>o Vitamina D (UI/mL)<input id='vdm' type='number' value='0'></label>
-<div class='res full' id='ksol'></div>
-<div class='res full' id='csol'></div>
-</div><p class='note'>Ingresa el porcentaje p/v de tu preparación: 15% son 150 mg de sal por mL. Ojo: fosfato (PO4) y fósforo (P) no son lo mismo, 1 mg de P equivale a 3,07 mg de PO4. La calculadora siempre dosifica en fósforo elemental. Arriba se calcula cuánto fósforo y calcio elemental aporta cada mL y cada gota. Las gotas usan 20 gotas/mL, valor que cambia según el gotario. Para la vitamina D ingresa UI/gota o UI/mL según tu presentación.</p></div>
-<div class='card'><h2>7. Meta personalizada (opcional)</h2>
-<div class='g'>
-<label>Calcio que quieres dejar<input id='mtca' type='number' step='0.1' placeholder='ej. 150'></label>
-<label>Fósforo que quieres dejar<input id='mtp' type='number' step='0.1' placeholder='ej. 90'></label>
-<label>Vitamina D que quieres dejar<input id='mtd' type='number' step='1' placeholder='ej. 500'></label>
-<label>Las metas están en<select id='mtu'><option value='kg'>mg o UI por kg al día</option><option value='dia'>mg o UI totales al día</option></select></label>
-</div><p class='note'>Escribe el aporte total que quieres que reciba el paciente (leche, NP y suplementos juntos). Abajo, en Para llegar a tu meta, verás cuánto extra agregar de cada uno.</p></div>
-<div class='card'><h2>Resultado</h2><div id='out'></div></div>
+<section class="step" id="s4">
+<h2><span class="num">4</span>Laboratorio <small style="font-weight:500;color:var(--mt);font-size:13px">(opcional)</small></h2>
+<p class="why">Con exámenes, la sugerencia se ajusta al patrón del paciente.</p>
+<details><summary>Ingresar exámenes</summary><div class="in"><div class='g2'>
+<label>Calcio sérico (mg/dL)<input id='lca' type='number' step='0.1' inputmode="decimal"></label>
+<label>Fósforo sérico (mg/dL)<input id='lph' type='number' step='0.1' inputmode="decimal"></label>
+<label>Fosfatasa alcalina (UI/L)<input id='lal' type='number' inputmode="decimal"></label>
+<label>PTH (pg/mL)<input id='lpt' type='number' inputmode="decimal"></label>
+<label>25-OH vitamina D (ng/mL)<input id='lvd' type='number' inputmode="decimal"></label>
+<label>Ca/creatinina urinaria (mg/mg)<input id='luc' type='number' step='0.01' inputmode="decimal"></label>
+</div><p class='note'>Déjalos en blanco si no los tienes. Los umbrales son orientativos y varían por laboratorio.</p></div></details>
+</section>
 
-<div class="card"><h2>Control y precauciones</h2>
-<ul>
-<li>Control orientativo: calcio, fósforo y fosfatasa alcalina cada 1 a 2 semanas en riesgo. Sospecha con FA persistentemente sobre 500–800 UI/L o fósforo sérico bajo (&lt;4,5 mg/dL). Ajusta a tu protocolo local.</li>
-<li>Si el calcio aportado es alto, vigilar calcio/creatinina urinaria y nefrocalcinosis.</li>
-<li>No agregar calcio y fósforo en el mismo suplemento ni a la misma hora si precipitan; en NP, revisar solubilidad y pH.</li>
-<li>Calcio y fósforo se deben aportar juntos: el exceso de uno sin el otro empeora el balance.</li>
-</ul></div>
+<section class="step" id="s5">
+<h2><span class="num">5</span>Tus soluciones</h2>
+<p class="why">Sirve para convertir los mg a mL y gotas. Si usas lo habitual, no cambies nada.</p>
+<div class='g2'>
+<label>Gluconato de calcio (% p/v)<input id='cpc' type='number' step='0.1' inputmode="decimal" value='10'></label>
+<label>Fosfato monopotásico (% p/v)<input id='kpc' type='number' step='0.1' inputmode="decimal" value='15'></label>
+<label>Gotas por mL<input id='gml' type='number' inputmode="decimal" value='20'></label>
+<label>Tomas al día (suplementos)<input id='dos' type='number' inputmode="numeric" value='4'></label>
+<label>Vitamina D: UI por gota<input id='vdg' type='number' inputmode="decimal" value='0'></label>
+<label>o UI por mL<input id='vdm' type='number' inputmode="decimal" value='0'></label>
+</div>
+<details><summary>Cuánto aporta cada mL y cada gota</summary><div class="in"><div id='csol'></div><div id='ksol'></div>
+<p class='note'>15% de fosfato monopotásico son 150 mg de sal por mL. Fosfato (PO4) y fósforo (P) no son lo mismo: 1 mg de P equivale a 3,07 mg de PO4. La calculadora dosifica siempre en fósforo elemental. Las gotas por mL cambian según el gotario.</p></div></details>
+</section>
 
-<p class="note">Rangos usados: ESPGHAN 2022 enteral (Ca 3,0–5,0 y P 2,2–3,7 mmol/kg/día; vitamina D 400–700 UI/kg/día, máx. 1000 UI/día) y ESPGHAN 2018 parenteral (fase inicial Ca 0,8–2,0 y P 1,0–2,0 mmol/kg/día; crecimiento 1,6–3,5 ambos). Los rangos parenterales provienen de mi conocimiento y conviene verificarlos con la guía original. Composición de productos: Sociedad Chilena de Pediatría 2016 y guía de nutrición enteral del prematuro (cap. 52). Los niveles de fortificación distintos al estándar están estimados por proporción desde la mezcla estándar de la guía y pueden diferir levemente de los publicados (por ejemplo FM85 6 g: Ca 90 y P 54). Hidrolizadas y aminoacídicas: Alfaré, Althera y Alfamino usan etiquetas de Nestlé México; Pregestimil, la de Enfamil Premium de Centroamérica; Nutramigen, una etiqueta argentina por 100 kcal; Neocate LCP, la ficha de un distribuidor chileno; Similac Rice, la ficha técnica de Abbott Chile (el PDF venía mal transcrito: verifica Ca 75 y P 45 mg/100 mL en la lata). Alfaré existe con dos composiciones (Ca 380 y 500 mg/100 g). Sin vitamina D cargada: Pregestimil, Nutramigen, Neocate, Alfamino y Althera clásica. Fosfato monopotásico: 22,8% de fósforo y 1 mEq de potasio por mmol; gluconato de calcio: 9,3% de calcio. Las fórmulas para prematuro extremo, como Similac Special Care 30, pueden superar el rango de calcio a volúmenes altos: la calculadora lo marca. Laboratorio: la guía chilena propone control cada 2 semanas y Rx con FA sobre 800–1000 UI/L. Fósforo sérico &lt;4,5 mg/dL, calcio &lt;8 u &gt;11 mg/dL, PTH &gt;100 pg/mL, 25-OH vitamina D &lt;20 ng/mL y Ca/Cr urinario &lt;0,1 o &gt;1,2 mg/mg son umbrales orientativos de la literatura que debes contrastar con tu laboratorio. La sugerencia es un apoyo para la decisión, no una indicación. Esta herramienta no reemplaza el juicio clínico ni el protocolo de tu unidad.</p>
+<section class="step" id="s6">
+<h2><span class="num">6</span>Meta personalizada <small style="font-weight:500;color:var(--mt);font-size:13px">(opcional)</small></h2>
+<p class="why">Si quieres dejar una cantidad exacta, escríbela y verás cuánto extra agregar.</p>
+<details><summary>Escribir mi meta</summary><div class="in"><div class='g2'>
+<label>Calcio que quiero dejar<input id='mtca' type='number' step='0.1' inputmode="decimal" placeholder='ej. 150'></label>
+<label>Fósforo que quiero dejar<input id='mtp' type='number' step='0.1' inputmode="decimal" placeholder='ej. 90'></label>
+<label>Vitamina D que quiero dejar<input id='mtd' type='number' step='1' inputmode="decimal" placeholder='ej. 500'></label>
+<label>La meta está en<select id='mtu'><option value='kg'>mg o UI por kg al día</option><option value='dia'>mg o UI totales al día</option></select></label>
+</div><p class='note'>Es el aporte total que quieres que reciba (leche, NP y suplementos juntos).</p></div></details>
+<div id="d_target"></div>
+</section>
+
+<h3 class="rt" id="resultado">Resultado</h3>
+<div id="sem"></div>
+<div id="hero"></div>
+
+<div class="panel"><details id="x_milk"><summary>Qué aporta la leche elegida</summary><div class="in" id="d_milk"></div></details></div>
+<div class="panel" id="pp_supp"><details><summary>Tus suplementos actuales en mL y gotas</summary><div class="in" id="d_supp"></div></details></div>
+<div class="panel"><details><summary>Cuánto falta para el mínimo, el punto medio y el máximo</summary><div class="in" id="d_gap"></div></details></div>
+<div class="panel"><details><summary>Tabla de dosis por toma</summary><div class="in" id="d_tbl"></div></details></div>
+<div class="panel"><details><summary>Fuentes, rangos y límites</summary><div class="in foot">
+<p><b>Rangos usados.</b> ESPGHAN 2022 enteral: calcio 3,0–5,0 y fósforo 2,2–3,7 mmol/kg/día, relación Ca:P 1,5–2,0, vitamina D 400–700 UI/kg/día con máximo de 1000 UI/día. ESPGHAN 2018 parenteral: fase inicial Ca 0,8–2,0 y P 1,0–2,0 mmol/kg/día; crecimiento 1,6–3,5 ambos. Los rangos parenterales los anoté de memoria: verifícalos con la guía original.</p>
+<p><b>Productos.</b> Al elegir un producto verás de dónde sale el dato: "Etiqueta" (comparado con la etiqueta del fabricante), "Guía chilena" (SOCHIPE 2016 y guía de neonatología, cap. 52) o "Confirma con tu lata" (no pude comprobarlo con una etiqueta chilena). Los niveles de fortificación distintos al estándar se estiman por proporción. NAN Prematuros usa la etiqueta de Nestlé Chile: 73 kcal/100 mL, preparada con 14,4 g de polvo en 90 mL de agua; otras versiones de PreNAN de 80 kcal (México, Centroamérica) tienen más calcio y fósforo. Solo se incluyen productos que encontré a la venta en Chile; para cualquier otro usa "Personalizado". Sin vitamina D cargada: Pregestimil, Nutramigen, Neocate, Alfamino y Althera clásica.</p>
+<p><b>Sales.</b> Fosfato monopotásico: 22,8% de fósforo y 1 mEq de potasio por mmol. Gluconato de calcio: 9,3% de calcio.</p>
+<p><b>Laboratorio.</b> Fósforo sérico &lt;4,5 mg/dL, calcio &lt;8 u &gt;11 mg/dL, FA &gt;500 y &gt;800 UI/L, PTH &gt;100 pg/mL, 25-OH vitamina D &lt;20 ng/mL y Ca/Cr urinario &lt;0,1 o &gt;1,2 mg/mg son umbrales orientativos: contrástalos con tu laboratorio y tu protocolo.</p>
+<p><b>Importante.</b> Es un apoyo para la decisión, no una indicación. No reemplaza el juicio clínico ni el protocolo de tu unidad. No incluye edad corregida.</p>
+</div></details></div>
 </main>
 <script>
+
 const $=id=>document.getElementById(id), n=id=>{if(id==='cmg')return(parseFloat($('cpc').value)||0)*0.93;if(id==='kc')return(parseFloat($('kpc').value)||0)*10;const v=parseFloat($(id).value)||0;return SUP&&SUP[id]?SUP[id](v):v};
 const CA=40.08,P=30.97;
 const T={
@@ -254,8 +337,8 @@ function brechaMod(o){
 function tRes(nm,big,sub,body,cls){return `<div class='res ${cls}'><span class='tag'>Meta de ${nm}</span><br><b style='font-size:22px'>${big}</b><small>${sub}</small><small style='color:var(--tx);margin-top:4px'>${body}</small></div>`}
 function targetMod(o){
  const w=o.w,ent=o.ent,u=$('mtu').value,g=id=>{const v=parseFloat($(id).value);return isNaN(v)||v<=0?0:v};
- const tc=g('mtca'),tp=g('mtp'),td=g('mtd'),dos=n('dos')||1,H=`<h2 style='margin:18px 0 8px;font-size:18px'>Para llegar a tu meta</h2>`;
- if(!(tc||tp||td))return H+`<p class='note'>Escribe en la sección 7 cuánto calcio, fósforo o vitamina D quieres dejar y aquí verás cuánto agregar de cada uno.</p>`;
+ const tc=g('mtca'),tp=g('mtp'),td=g('mtd'),dos=n('dos')||1,H='';
+ if(!(tc||tp||td))return '';
  if(!(w>0))return H+`<p class='note'>Ingresa el peso para calcular la meta.</p>`;
  const kg=v=>u==='dia'?v/w:v;
  const warn=(v,mn,mx,un)=>v<mn-1e-9?`<br><b>Meta bajo el mínimo del rango (${f(mn,0)} ${un}/kg/día).</b>`:(v>mx+1e-9?`<br><b>Meta sobre el máximo del rango (${f(mx,0)} ${un}/kg/día).</b>`:'');
@@ -267,14 +350,14 @@ function targetMod(o){
   const body=fal>0?(ent?`Fosfato monopotásico: ${f(fal*w/0.2276,0)} mg de sal al día. Con tu solución (${f(kc/10,1)}%): ${eqt(dosP(fal*w))}; cada toma aporta ${f(fal*w/dos,1)} mg de fósforo. Potasio: ${f(fal/0.2276/136.09,2)} mEq/kg/día.`:`En la NP: ${f(fal/P/(n('ppm')||1),2)} mL/kg/día de fosfato (${f(fal/P,2)} mmol/kg/día).`):'Con tu aporte actual ya llegas a la meta.';
   out+=tRes('fósforo',fal>0?`Agregar ${f(fal,1)} mg/kg/día (${f(fal*w,0)} mg/día)`:'No falta fósforo',`Meta ${f(T1,1)} mg/kg/día (${f(T1*w,0)} mg/día) · tienes ${f(o.p,1)} mg/kg/día`,body+warn(T1,o.pR[0],o.pR[1],'mg'),fal>0?'lo':'ok')}
  if(td){const Td=u==='dia'?td:td*w,fal=Math.max(0,Td-o.vdd);
-  const od=dosD(fal),body=fal>0?(od.dr>0?`Vitamina D: ${f(fal,0)} UI/día = ${eqD(od)}.`:`Vitamina D: ${f(fal,0)} UI/día. Ingresa las UI por gota o por mL en la sección 6 para ver las gotas.`):'Con tu aporte actual ya llegas a la meta.';
+  const od=dosD(fal),body=fal>0?(od.dr>0?`Vitamina D: ${f(fal,0)} UI/día = ${eqD(od)}.`:`Vitamina D: ${f(fal,0)} UI/día. Ingresa las UI por gota o por mL en el paso 5 para ver las gotas.`):'Con tu aporte actual ya llegas a la meta.';
   out+=tRes('vitamina D',fal>0?`Agregar ${f(fal,0)} UI/día`:'No falta vitamina D',`Meta ${f(Td,0)} UI/día (${f(Td/w,0)} UI/kg/día) · tienes ${f(o.vdd,0)} UI/día (${f(o.vdd/w,0)} UI/kg/día)`,body+warn(Td/w,Math.min(400,1000/w),Math.min(700,1000/w),'UI')+(Td>1000?'<br><b>Meta sobre el tope de 1000 UI/día.</b>':''),fal>0?'lo':'ok')}
  if(tc||tp){const r=nP>0?nCa/nP:0,okr=r>=o.t.r[0]&&r<=o.t.r[1];
   out+=`<div class='res ${okr?'ok':'lo'}'><span class='tag'>Con esas metas quedaría</span><br><b>Ca ${f(nCa,0)} · P ${f(nP,0)} mg/kg/día · relación ${f(r,2)} : 1</b><small>Esperada ${o.t.r[0]} a ${o.t.r[1]} : 1 en ${o.t.name}${okr?'':'. Fuera de lo esperado: ajusta una de las metas.'}</small></div>`}
  return out}
 function milkMod(o){
  const w=o.w,vol=o.vol,nf=n('nf')||8,k=cur(),sel=$('milk');
- let h=`<h2 style='margin:0 0 8px'>Aporte de la leche que usa</h2>`;
+ let h='';
  if(!(w>0&&vol>0))return h+`<p class='note'>Ingresa peso y volumen para ver el detalle.</p>`;
  const day=vol*w,feed=day/nf;
  const nm=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:'Personalizado';
@@ -301,7 +384,7 @@ function dosCa(mgc){const dos=n('dos')||1,cm=n('cmg')||9.3,g=n('gml')||20,ml=mgc
 function dosP(mgp){const dos=n('dos')||1,kc=n('kc')||150,g=n('gml')||20,sal=mgp/0.2276,ml=sal/kc;return{sal,ml,dr:ml*g,t:ml/dos,dt:ml*g/dos,k:sal/136.09}}
 function dosD(ui){const dos=n('dos')||1,gg=n('vdg'),vm=n('vdm'),g=n('gml')||20;let dr=0,ml=0;if(gg>0){dr=ui/gg;ml=dr/g}else if(vm>0){ml=ui/vm;dr=ml*g}return{dr,ml,t:ml/dos,dt:dr/dos}}
 function eqt(o){return `${f(o.ml,2)} mL/día (${f(o.t,2)} por toma), ≈ ${f(o.dr,0)} gotas/día (${f(o.dt,1)} por toma)`}
-function eqD(o){return o.dr>0?`${f(o.dr,1)} gotas/día (${f(o.dt,1)} por toma)${o.ml>0?`, ${f(o.ml,2)} mL/día`:''}`:'ingresa las UI por gota o por mL en la sección 6'}
+function eqD(o){return o.dr>0?`${f(o.dr,1)} gotas/día (${f(o.dt,1)} por toma)${o.ml>0?`, ${f(o.ml,2)} mL/día`:''}`:'ingresa las UI por gota o por mL en el paso 5'}
 function suppMod(w){
  const sc=n('sca'),sp=n('sp'),sd=n('svd'),H=`<h2 style='margin:16px 0 8px'>Aporte total</h2>`;
  if(!(w>0)||!(sc>0||sp>0||sd>0))return H;
@@ -319,8 +402,8 @@ function echoSup(){const w=n('w'),ca=n('sca'),p=n('sp'),d=n('svd'),uv=$('usv').v
  $('ecaq').textContent=$('uca').value==='mg'?'':`= ${f(ca,1)} mg de calcio elemental/kg/día (${f(ca*w,0)} mg/día)`;
  $('espq').textContent=$('usp').value==='mg'?'':`= ${f(p,1)} mg de fósforo elemental/kg/día (${f(p*w,0)} mg/día)`;
  let t=uv==='ui'?'':`= ${f(d,0)} UI/día (${f(w>0?d/w:0,0)} UI/kg/día)`;
- if(uv==='gt'&&!(n('vdg')>0))t='Falta ingresar las UI por gota en la sección 6.';
- if(uv==='ml'&&!(n('vdm')>0))t='Falta ingresar las UI por mL en la sección 6.';
+ if(uv==='gt'&&!(n('vdg')>0))t='Falta ingresar las UI por gota en el paso 5.';
+ if(uv==='ml'&&!(n('vdm')>0))t='Falta ingresar las UI por mL en el paso 5.';
  $('esvq').textContent=t;echoSol()}
 function echoSol(){
  const g=n('gml')||20,cp=parseFloat($('cpc').value)||0,kp=parseFloat($('kpc').value)||0,cc=cp*0.93,ks=kp*10,kP=ks*0.2276,kK=ks/136.09;
@@ -329,18 +412,18 @@ function echoSol(){
  $('ksol').innerHTML=`<span class='tag'>Aporte de fósforo: fosfato monopotásico ${f(kp,1)}%</span><br><b style='font-size:20px'>1 mL = ${f(kP,1)} mg de fósforo</b><small>${f(ks,0)} mg de sal por mL = ${f(ks*0.6978,1)} mg de ion fosfato (PO4) = ${f(kP,1)} mg de fósforo elemental (${f(kP/P,2)} mmol), más ${f(kK,2)} mEq de potasio. 1 gota (${g} gotas/mL) = ${f(kP/g,2)} mg de fósforo.</small><div style='overflow-x:auto;margin-top:8px'><table><tr><th>Cantidad</th><th>Sal (mg)</th><th>Fósforo (mg)</th><th>P (mmol)</th><th>K (mEq)</th><th>mg P/kg/día*</th></tr>${rows}</table></div><small>*Si das esa cantidad en cada una de las ${dos} tomas del día${w>0?`, con ${f(w,2)} kg`:''}.</small>`;
  $('csol').innerHTML=`<span class='tag'>Gluconato de calcio ${f(cp,1)}%</span><br><b>1 mL = ${f(cc,1)} mg de calcio elemental</b> (${f(cc/CA,2)} mmol)<small>${f(cp*10,0)} mg de sal por mL · 1 gota (${g} gotas/mL) = ${f(cc/g,2)} mg de calcio</small>`}
 function extraTbl(ent,w,aCa,aP,aD){
- const H=`<h2 style='margin:16px 0 8px'>Cuánto dar del aporte extra</h2>`;
+ const H='';
  if(!(aCa>0||aP>0||aD>0))return H+`<div class='res ok'><small>No falta aporte de calcio, fósforo ni vitamina D con estos datos.</small></div>`;
  let rows='';
  if(ent){
   if(aCa>0){const o=dosCa(aCa*w);rows+=`<tr><td>Gluconato de calcio<br><small>+${aCa} mg Ca/kg/día (${f(aCa*w,0)} mg Ca/día)</small></td><td>${f(o.sal,0)} mg de sal</td><td>${f(aCa*w/(n('dos')||1),1)} mg Ca</td><td>${f(o.ml,2)}</td><td>${f(o.t,2)}</td><td>${f(o.dt,1)}</td></tr>`}
   if(aP>0){const o=dosP(aP*w);rows+=`<tr><td>Fosfato monopotásico<br><small>+${aP} mg P/kg/día (${f(aP*w,0)} mg P/día)</small></td><td>${f(o.sal,0)} mg de sal</td><td>${f(aP*w/(n('dos')||1),1)} mg P</td><td>${f(o.ml,2)}</td><td>${f(o.t,2)}</td><td>${f(o.dt,1)}</td></tr>`}
   if(aD>0){const o=dosD(aD);rows+=`<tr><td>Vitamina D</td><td>${aD} UI</td><td>${f(aD/(n('dos')||1),0)} UI</td><td>${o.ml>0?f(o.ml,2):'—'}</td><td>${o.ml>0?f(o.t,2):'—'}</td><td>${o.dr>0?f(o.dt,1):'—'}</td></tr>`}
-  return H+`<div style='overflow-x:auto'><table><tr><th></th><th>Total/día</th><th>Elemental por toma</th><th>mL/día</th><th>mL por toma</th><th>Gotas por toma</th></tr>${rows}</table></div><p class='note'>Dosis dividida en ${n('dos')||1} tomas al día, con ${n('gml')||20} gotas/mL. Calcio y fosfato en tomas distintas. Los mL dependen de las concentraciones de la sección 6.</p>`}
+  return H+`<div style='overflow-x:auto'><table><tr><th></th><th>Total/día</th><th>Elemental por toma</th><th>mL/día</th><th>mL por toma</th><th>Gotas por toma</th></tr>${rows}</table></div><p class='note'>Dosis dividida en ${n('dos')||1} tomas al día, con ${n('gml')||20} gotas/mL. Calcio y fosfato en tomas distintas. Los mL dependen de las concentraciones del paso 5.</p>`}
  const cm=n('pcae')||9.3,pm=n('ppm')||1;
  if(aCa>0)rows+=`<tr><td>Gluconato de calcio 10%<br><small>+${aCa} mg Ca/kg/día (${f(aCa/CA,2)} mmol)</small></td><td>${f(aCa/cm,2)}</td><td>${f(aCa*w/cm,2)}</td></tr>`;
  if(aP>0)rows+=`<tr><td>Fosfato (${pm} mmol/mL)<br><small>+${aP} mg P/kg/día (${f(aP/P,2)} mmol)</small></td><td>${f(aP/P/pm,2)}</td><td>${f(aP/P/pm*w,2)}</td></tr>`;
- return H+`<div style='overflow-x:auto'><table><tr><th></th><th>mL/kg/día</th><th>mL/día</th></tr>${rows}</table></div><p class='note'>Ajuste dentro de la NP, con las concentraciones de la sección 3. Revisar solubilidad Ca×P.</p>`}
+ return H+`<div style='overflow-x:auto'><table><tr><th></th><th>mL/kg/día</th><th>mL/día</th></tr>${rows}</table></div><p class='note'>Ajuste dentro de la NP, con las concentraciones del paso 3. Revisar solubilidad Ca×P.</p>`}
 function L(id){const s=$(id).value;return s===''?null:parseFloat(s)}
 function advise(o){
  const a=L('lal'),ph=L('lph'),cs=L('lca'),pt=L('lpt'),d=L('lvd'),uc=L('luc'),w=o.w,t=o.t,ent=o.st==='ent';
@@ -365,7 +448,7 @@ function advise(o){
  if(xCa)aCa=0;
  const rm=t.r[1];
  if(o.ca+aCa>0&&(o.ca+aCa)/Math.max(o.p+aP,1e-9)>rm)aP=(o.ca+aCa)/rm-o.p;
- aCa=Math.round(aCa);aP=Math.ceil(aP-1e-9);
+ aCa=Math.ceil(aCa-1e-9);aP=Math.ceil(aP-1e-9);
  let aD=0;
  if(ent){aD=Math.max(0,400*w-o.vdd);if(d!==null&&d<20)aD=Math.max(aD,800-o.vdd);aD=Math.round(Math.max(0,Math.min(aD,1000-o.vdd)))}
  const nCa=o.ca+aCa,nP=o.p+aP,nr=nP>0?nCa/nP:0,dos=n('dos')||1;
@@ -392,8 +475,143 @@ function advise(o){
  h+=`</div>`+extraTbl(ent,w,aCa,aP,aD)+`<div class='res'><span class='tag'>Seguimiento</span><ul>${ctl.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  return h;
 }
-fillLvl();applyProd();info();calc();
+
+const SRC={
+ '24.8,12.8,2':['ok','Valores de referencia de leche materna de prematuro.'],
+ 'F:fm85':['ok','Cifras de las guías chilenas (SOCHIPE 2016 y neonatología cap. 52), calculadas sobre leche materna de prematuro.'],
+ 'F:sim':['ok','Cifras de las guías chilenas (SOCHIPE 2016 y neonatología cap. 52), calculadas sobre leche materna de prematuro.'],
+ 'F:enf':['ok','Cifras de las guías chilenas (SOCHIPE 2016 y neonatología cap. 52), calculadas sobre leche materna de prematuro.'],
+ 'F:enl':['ok','Cifras de las guías chilenas (SOCHIPE 2016 y neonatología cap. 52), calculadas sobre leche materna de prematuro.'],
+ 'F:s26':['ok','Cifras de las guías chilenas (SOCHIPE 2016 y neonatología cap. 52), calculadas sobre leche materna de prematuro.'],
+ 'F:nut':['ok','Cifras de las guías chilenas (SOCHIPE 2016 y neonatología cap. 52), calculadas sobre leche materna de prematuro.'],
+ '183,101,160':['ok','Etiqueta de Abbott: 30 kcal/oz, cerca de 180 mg de calcio y 100 mg de fósforo por 100 kcal. Puede superar el rango de calcio a volúmenes altos.'],
+ '146,81,120':['ok','Etiqueta de Abbott: calcio 146 y fósforo 81 mg/100 mL (81 kcal/100 mL).'],
+ '116,77,148':['chk','No pude comprobar este valor con una etiqueta. Confirma con tu lata.'],
+ '80,46,52':['ok','Etiqueta de Nestlé Chile: 73 kcal/100 mL (14,4 g de polvo en 90 mL de agua), indicada sobre 1800 g. Las versiones de PreNAN de 80 kcal de México o Centroamérica traen más calcio y fósforo y no son este producto.'],
+ '78,46,52':['ok','Etiqueta de Abbott: 75 kcal/100 mL, calcio 78 y fósforo 46 mg/100 mL.'],
+ 'H:alfare':['ok','Etiqueta de Nestlé: 500 mg de calcio y 340 mg de fósforo por 100 g de polvo.'],
+ 'H:alfare2':['ok','Etiqueta de Nestlé: 380 mg de calcio y 255 mg de fósforo por 100 g de polvo.'],
+ 'H:althera':['ok','Etiqueta de Nestlé: 300 mg de calcio y 170 mg de fósforo por 100 g de polvo.'],
+ 'H:altheraH':['ok','Etiqueta de Nestlé: 510 mg de calcio y 340 mg de fósforo por 100 g de polvo.'],
+ 'H:neo':['ok','Etiqueta de Nutricia: calcio 78 y fósforo 50 mg/100 mL a 13,5 g/100 mL.'],
+ 'H:nutra':['ok','Ficha de Enfamil: calcio 94 y fósforo 52 mg/100 mL a 68 kcal/100 mL.'],
+ 'H:pregest':['chk','No pude comprobar este valor con una etiqueta. Confirma con tu lata.'],
+ 'H:alfamino':['chk','No pude comprobar este valor con una etiqueta. Confirma con tu lata.'],
+ 'H:rice':['chk','No pude comprobar este valor con una etiqueta. Confirma con tu lata.']
+};
+function drawSrc(){const v=$('milk').value,s=SRC[v],b=$('psrc');
+ if(!s){b.innerHTML=v?'':'<div class="src chk"><b>Personalizado</b><span>Usa los valores de tu etiqueta.</span></div>';return}
+ b.innerHTML=`<div class="src ${s[0]==='ok'?'ok':'chk'}"><b>${s[0]==='ok'?'✓ Verificado':'⚠ Confirma'}</b><span>${s[1]}</span></div>`}
+function drawMini(){const c=n('mca'),p=n('mp'),d=n('mvd');
+ $('pmini').innerHTML=`<div><b>${f(c,0)}</b><span>Calcio mg/100 mL</span></div><div><b>${f(p,0)}</b><span>Fósforo mg/100 mL</span></div><div><b>${f(d,0)}</b><span>Vit. D UI/100 mL</span></div>`}
+function drawStage(){const L2=[['pni','NP inicial'],['png','NP crecimiento'],['ent','Enteral']],bx=$('stagechips');bx.innerHTML='';
+ L2.forEach(function(a){const b=document.createElement('button');b.type='button';b.textContent=a[1];b.setAttribute('aria-pressed',String($('stage').value===a[0]));b.onclick=function(){$('stage').value=a[0];drawStage();info();calc()};bx.appendChild(b)})}
+function info(){const k=cur();let s='';
+ if(k){const q=PR[k];
+  if(q.h)s='Aporte mineral bajo: la guía chilena indica suplementar calcio y fósforo.'+(q.d>0?'':' La vitamina D de esta fórmula no está cargada: ingrésala en "Ver o corregir" si la conoces.');
+  else{const vol=n('vol'),t=T[$('stage').value];const ok=q.lv.find(x=>{const mm=mix(k,x);return mm.ca*vol/100>=t.ca[0]*CA&&mm.p*vol/100>=t.p[0]*P});
+   s=ok!==undefined?`Con ${vol} mL/kg/día, el nivel mínimo que alcanza el rango es ${lvlLabel(q,ok)}.`:`Con ${vol} mL/kg/día ningún nivel alcanza el rango: habrá que agregar suplementos.`;
+   s+=' Guía chilena: partir al 2% con 50–80 mL/kg/día y subir a 5–6% si hay buena tolerancia.'}}
+ $('pinfo').textContent=s;drawSrc();drawMini()}
+function gz(label,val,unit,lo,hi,cur,st,chipTxt,sent){
+ const max=hi*1.45,pos=Math.max(0,Math.min(100,cur/max*100));
+ return `<div class="gz ${st}"><div class="gz-h"><span class="gz-n">${label}</span><span class="chip ${st}">${chipTxt}</span></div><div class="gz-v"><b>${val}</b> <span>${unit}</span></div><div class="track"><i style="left:${lo/max*100}%;width:${(hi-lo)/max*100}%"></i><u style="left:${pos}%"></u></div><div class="scale"><span style="left:${lo/max*100}%">${f(lo,0)}</span><span style="left:${hi/max*100}%">${f(hi,0)}</span></div><p class="sent">${sent}</p></div>`}
+function brechaMod(o){
+ return gapCard('Calcio',o.ca,o.caR[0],o.caR[1],o.w,'mg',CA,0)+gapCard('Fósforo',o.p,o.pR[0],o.pR[1],o.w,'mg',P,0)+gapCard('Vitamina D',o.w>0?o.vdkg:0,400,700,o.w,'UI',0,1000)+`<p class='note'>Etapa: ${o.t.name}. Verde = ya cubierto.</p>`}
+function suppMod(w){
+ const sc=n('sca'),sp=n('sp'),sd=n('svd'),panel=$('pp_supp');
+ if(!(w>0)||!(sc>0||sp>0||sd>0)){panel.style.display='none';return ''}
+ panel.style.display='';let li='';
+ if(sc>0){const mg=sc*w,o=dosCa(mg);li+=`<li><b>Calcio:</b> ${f(sc,0)} mg/kg/día (${f(mg,0)} mg/día) = ${f(o.sal,0)} mg de gluconato de calcio = ${eqt(o)}</li>`}
+ if(sp>0){const mg=sp*w,o=dosP(mg);li+=`<li><b>Fósforo:</b> ${f(sp,0)} mg/kg/día (${f(mg,0)} mg/día) = ${f(o.sal,0)} mg de fosfato monopotásico = ${eqt(o)}. Potasio: ${f(o.k/w,2)} mEq/kg/día</li>`}
+ if(sd>0)li+=`<li><b>Vitamina D:</b> ${f(sd,0)} UI/día = ${eqD(dosD(sd))}</li>`;
+ return `<div class='res'><ul>${li}</ul></div>`}
+function calc(){
+ const w=n('w'),stg=$('stage').value,t=T[stg],vol=n('vol'),ent=stg==='ent';
+ const eca=vol*n('mca')/100,ep=vol*n('mp')/100;
+ const pca=n('pca')*n('pcae'),pp=n('pp')*n('ppm')*P;
+ const ca=eca+pca+n('sca'),p=ep+pp+n('sp');
+ const caR=[t.ca[0]*CA,t.ca[1]*CA],pR=[t.p[0]*P,t.p[1]*P];
+ const ratio=p>0?ca/p:0,rok=ratio>=t.r[0]&&ratio<=t.r[1];
+ const vdkg=w>0?(vol*n('mvd')/100*w+n('svd'))/w:0,vdd=vdkg*w;
+ echoSup();
+ if(!(w>0)){$('bar').innerHTML='';$('sem').innerHTML='<div class="res lo"><span class="tag">Falta el peso</span><small>Ingresa el peso en el paso 1 para calcular.</small></div>';$('hero').innerHTML='';$('d_milk').innerHTML='';$('d_supp').innerHTML='';$('pp_supp').style.display='none';$('d_gap').innerHTML='';$('d_tbl').innerHTML='';$('d_target').innerHTML='';return}
+ const sc=(v,r)=>v<r[0]-1e-9?'lo':v>r[1]+1e-9?'hi':'ok';
+ const stCa=sc(ca,caR),stP=sc(p,pR),W={ok:'En rango',lo:'Bajo',hi:'Alto'},C={ok:'Dentro del rango',lo:'Bajo el rango',hi:'Sobre el rango'};
+ let stD=vdkg<400?(vdd>=1000-1e-9?'ok':'lo'):vdkg>700?'hi':'ok',chD=C[stD];
+ if(vdkg<400&&vdd>=1000-1e-9)chD='En el tope de 1000 UI/día';
+ if(vdd>1000){stD='hi';chD='Sobre 1000 UI/día'}
+ const sentR=(v,r,u)=>v<r[0]-1e-9?`Faltan ${f(r[0]-v,0)} ${u} para llegar al mínimo.`:v>r[1]+1e-9?`Sobran ${f(v-r[1],0)} ${u} sobre el máximo.`:`Cubierto: el rango es ${f(r[0],0)} a ${f(r[1],0)} ${u}.`;
+ let sD=vdkg<400?(vdd>=1000-1e-9?'Llegó al tope de 1000 UI al día para su peso.':`Faltan ${f(400-vdkg,0)} UI/kg/día (${f(Math.max(0,400*w-vdd),0)} UI al día) para llegar al mínimo.`):vdkg>700?`Sobran ${f(vdkg-700,0)} UI/kg/día sobre el máximo.`:'Cubierto: el rango es 400 a 700 UI/kg/día.';
+ const vr=[400,700];
+ let h=gz('Calcio',f(ca,0),'mg/kg/día',caR[0],caR[1],ca,stCa,C[stCa],sentR(ca,caR,'mg/kg/día'))+gz('Fósforo',f(p,0),'mg/kg/día',pR[0],pR[1],p,stP,C[stP],sentR(p,pR,'mg/kg/día'))
+  +`<div class="ratio ${rok?'ok':'lo'}">Relación calcio:fósforo ${p>0?f(ratio,2)+' : 1':'—'} · ${rok?'adecuada':'fuera de lo esperado'} (${f(t.r[0],1)} a ${f(t.r[1],1)} : 1)</div>`
+  +gz('Vitamina D',f(vdkg,0),'UI/kg/día · '+f(vdd,0)+' UI al día',vr[0],vr[1],vdkg,stD,chD,sD);
+ $('bar').innerHTML=`<a class="${stCa}" href="#resultado">Calcio<small>${W[stCa]}</small></a><a class="${stP}" href="#resultado">Fósforo<small>${W[stP]}</small></a><a class="${rok?'ok':'lo'}" href="#resultado">Ca:P<small>${rok?'Adecuada':'Ajustar'}</small></a><a class="${stD}" href="#resultado">Vit. D<small>${W[stD]}</small></a>`;
+ $('sem').innerHTML=h;
+ const A=advise({w,t,ca,p,caR,pR,vdd,st:stg});
+ $('hero').innerHTML=A.hero;$('d_tbl').innerHTML=A.tbl;
+ $('d_milk').innerHTML=milkMod({w,vol,t,ca,p,eca,ep});
+ $('d_supp').innerHTML=suppMod(w);
+ $('d_gap').innerHTML=brechaMod({w,t,ca,p,caR,pR,vdkg});
+ $('d_target').innerHTML=targetMod({w,t,ca,p,caR,pR,vdd,ent});
+}
+function advise(o){
+ const a=L('lal'),ph=L('lph'),cs=L('lca'),pt=L('lpt'),d=L('lvd'),uc=L('luc'),w=o.w,t=o.t,ent=o.st==='ent';
+ const fi=[];let dP=false,dCa=false,xCa=false,sev=0;
+ const ptH=pt!==null&&pt>100,aH=a!==null&&a>500;
+ if(ph!==null&&ph<4.5){dP=true;fi.push(`Fósforo sérico bajo (${ph} mg/dL)`)}
+ if(cs!==null&&cs<8){dCa=true;fi.push(`Calcio sérico bajo (${cs} mg/dL)`)}
+ if(cs!==null&&cs>11){xCa=true;fi.push(`Calcio sérico alto (${cs} mg/dL)`)}
+ if(aH){sev=a>800?2:1;fi.push(a>800?`Fosfatasa alcalina alta (${a} UI/L)`:`Fosfatasa alcalina elevada (${a} UI/L): vigilar`)}
+ if(ptH){fi.push(`PTH elevada (${pt} pg/mL)`);if(!dP)dCa=true}
+ if(uc!==null&&uc<0.1){dCa=true;fi.push('Calcio urinario bajo: sugiere déficit de calcio')}
+ if(uc!==null&&uc>1.2){xCa=true;fi.push('Hipercalciuria: riesgo de nefrocalcinosis')}
+ if(d!==null&&d<20)fi.push(`25-OH vitamina D baja (${d} ng/mL)`);
+ let pat='';
+ if(dP&&ptH)pat='Déficit mixto de calcio y fósforo: ajustar ambos manteniendo la relación Ca:P.';
+ else if(dP)pat='Patrón de déficit de fósforo: priorizar fósforo. Con hipercalciuria o calcio alto, no agregar calcio.';
+ else if(ptH||dCa)pat='Patrón de déficit de calcio (hiperparatiroidismo secundario): priorizar calcio y vitamina D.';
+ else if(aH)pat='FA elevada con Ca y P sin alteración: repetir, medir GGT y bilirrubina directa (la colestasis también eleva la FA) y asegurar el aporte.';
+ let aCa=Math.max(0,o.caR[0]-o.ca),aP=Math.max(0,o.pR[0]-o.p);
+ if(dCa&&aCa<1)aCa=Math.min(20,Math.max(0,o.caR[1]-o.ca));
+ if(dP&&aP<1)aP=Math.min(20,Math.max(0,o.pR[1]-o.p));
+ if(xCa)aCa=0;
+ const rm=t.r[1];
+ if(o.ca+aCa>0&&(o.ca+aCa)/Math.max(o.p+aP,1e-9)>rm)aP=(o.ca+aCa)/rm-o.p;
+ aCa=Math.ceil(aCa-1e-9);aP=Math.ceil(aP-1e-9);
+ let aD=0;
+ if(ent){aD=Math.max(0,400*w-o.vdd);if(d!==null&&d<20)aD=Math.max(aD,800-o.vdd);aD=Math.round(Math.max(0,Math.min(aD,1000-o.vdd)))}
+ const nCa=o.ca+aCa,nP=o.p+aP,nr=nP>0?nCa/nP:0,dos=n('dos')||1;
+ const it=(tt,big,sb,wy,cls)=>`<div class="it ${cls||''}"><div class="tt">${tt}</div><div class="bg">${big}</div><div class="sb">${sb}</div>${wy?`<div class="wy">${wy}</div>`:''}</div>`;
+ const items=[];
+ if(xCa)items.push(it('Atención','No agregar calcio','Hasta corregir el calcio alto o la hipercalciuria.','','stop'));
+ if(aCa>0){const mgc=aCa*w;
+  if(ent){const od=dosCa(mgc),cp=parseFloat($('cpc').value)||0;items.push(it('Calcio',`${f(od.t,2)} mL por toma`,`≈ ${f(od.dt,1)} gotas por toma, ${dos} tomas al día`,`Gluconato de calcio ${f(cp,0)}%: ${f(od.ml,2)} mL al día (${f(od.sal,0)} mg de sal). Aporta ${f(mgc,0)} mg de calcio elemental al día (+${aCa} mg/kg/día).`))}
+  else{const cm=n('pcae')||9.3;items.push(it('Calcio en la NP',`+${f(aCa/cm,2)} mL/kg/día`,'de gluconato de calcio 10%',`+${aCa} mg/kg/día de calcio elemental (${f(aCa/CA,2)} mmol/kg/día).`))}}
+ if(aP>0){const mgp=aP*w;
+  if(ent){const od=dosP(mgp),kp=parseFloat($('kpc').value)||0,kk=od.k/w;items.push(it('Fósforo',`${f(od.t,2)} mL por toma`,`≈ ${f(od.dt,1)} gotas por toma, ${dos} tomas al día`,`Fosfato monopotásico ${f(kp,0)}%: ${f(od.ml,2)} mL al día (${f(od.sal,0)} mg de sal). Aporta ${f(mgp,0)} mg de fósforo elemental al día (+${aP} mg/kg/día). Potasio ${f(kk,2)} mEq/kg/día${kk>2?': controlar kalemia':''}.`))}
+  else{const pm=n('ppm')||1;items.push(it('Fósforo en la NP',`+${f(aP/P/pm,2)} mL/kg/día`,`de fosfato (${f(pm,1)} mmol/mL)`,`+${aP} mg/kg/día de fósforo elemental (${f(aP/P,2)} mmol/kg/día).`))}}
+ if(aD>0){const od=dosD(aD);
+  if(od.dr>0)items.push(it('Vitamina D',`${f(od.dt,1)} gotas por toma`,`${aD} UI al día (${f(od.dr,1)} gotas${od.ml>0?`, ${f(od.ml,2)} mL`:''} al día)`,`El total quedaría en ${f(o.vdd+aD,0)} UI/día (máximo 1000).`));
+  else items.push(it('Vitamina D',`${aD} UI al día`,'Ingresa las UI por gota o por mL en el paso 5 para ver las gotas.',`El total quedaría en ${f(o.vdd+aD,0)} UI/día (máximo 1000).`))}
+ if(!items.length)items.push(it('Todo cubierto','No falta aporte','Según los datos ingresados, mantener y controlar.','','none'));
+ const ctl=[`Repetir Ca, P y FA en ${sev?'1':'1 a 2'} semana(s). El control habitual es cada 2 semanas.`];
+ if(cur()&&PR[cur()].h)ctl.push('Fórmula extensamente hidrolizada: aporte mineral bajo. Suplementar Ca y P y confirmar la vitamina D de la etiqueta.');
+ ctl.push('Dar el calcio y el fosfato en tomas distintas para evitar precipitación.');
+ if(a!==null&&a>800)ctl.push('FA sobre 800 UI/L: considerar Rx de muñeca o huesos largos.');
+ if(a!==null&&a>1000&&ptH)ctl.push('FA sobre 1000 UI/L con PTH alta: comentar con el equipo o endocrinología pediátrica.');
+ if(ph!==null&&ph<3)ctl.push('Fósforo muy bajo: revisar aporte de P en la NP y el riesgo de realimentación.');
+ let hero=`<div class="hero"><h3>Qué agregar</h3><p class="lead">${ent?`Para llegar al mínimo del rango, repartido en ${dos} tomas al día.`:'Ajustes dentro de la nutrición parenteral.'}</p>${items.join('')}`;
+ if(aCa>0||aP>0)hero+=`<p class="after">Quedaría: calcio ${f(nCa,0)} y fósforo ${f(nP,0)} mg/kg/día, relación ${f(nr,2)} : 1 (esperada ${f(t.r[0],1)} a ${f(t.r[1],1)}).</p>`;
+ if(fi.length)hero+=`<div class="labs"><b>Lo que muestran los exámenes</b><ul>${fi.map(x=>`<li>${x}</li>`).join('')}</ul>${pat?`<p class="note" style="margin:6px 0 0">${pat}</p>`:''}</div>`;
+ else if(pat)hero+=`<div class="labs">${pat}</div>`;
+ hero+=`</div><div class="follow"><b>Seguimiento</b><ul>${ctl.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ return {hero,tbl:extraTbl(ent,w,aCa,aP,aD)};
+}
+drawStage();fillLvl();applyProd();info();calc();
 $('err').style.display='none';
+
 </script>
 </body>
 </html>
