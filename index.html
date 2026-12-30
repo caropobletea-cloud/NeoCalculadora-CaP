@@ -201,6 +201,11 @@ ul{margin:6px 0 0;padding-left:18px;font-size:14px}li{margin-bottom:4px}
 <label>PTH (pg/mL)<input id='lpt' type='number' inputmode="decimal"></label>
 <label>25-OH vitamina D (ng/mL)<input id='lvd' type='number' inputmode="decimal"></label>
 <label>Ca/creatinina urinaria (mg/mg)<input id='luc' type='number' step='0.01' inputmode="decimal"></label>
+<div class="sub full" style="margin:6px 0 -2px">Reabsorción tubular de fósforo (RTP)</div>
+<label>Fósforo urinario (mg/dL)<input id='lup' type='number' step='0.1' inputmode="decimal"></label>
+<label>Creatinina urinaria (mg/dL)<input id='lucr' type='number' step='0.1' inputmode="decimal"></label>
+<label>Creatinina sérica (mg/dL)<input id='lscr' type='number' step='0.01' inputmode="decimal"></label>
+<p class='note full' id='trpq' style="margin:0">Para calcular la RTP también se usa el fósforo sérico de arriba. Toma la orina y la sangre el mismo día.</p>
 </div><p class='note'>Déjalos en blanco si no los tienes. Los umbrales son orientativos y varían por laboratorio.</p></div></details>
 </section>
 
@@ -243,7 +248,7 @@ ul{margin:6px 0 0;padding-left:18px;font-size:14px}li{margin-bottom:4px}
 <p><b>Rangos usados.</b> ESPGHAN 2022 enteral: calcio 3,0–5,0 y fósforo 2,2–3,7 mmol/kg/día, relación Ca:P 1,5–2,0, vitamina D 400–700 UI/kg/día con máximo de 1000 UI/día. ESPGHAN 2018 parenteral: fase inicial Ca 0,8–2,0 y P 1,0–2,0 mmol/kg/día; crecimiento 1,6–3,5 ambos. Los rangos parenterales los anoté de memoria: verifícalos con la guía original.</p>
 <p><b>Productos.</b> Al elegir un producto verás de dónde sale el dato: "Etiqueta" (comparado con la etiqueta del fabricante), "Guía chilena" (SOCHIPE 2016 y guía de neonatología, cap. 52) o "Confirma con tu lata" (no pude comprobarlo con una etiqueta chilena). Los niveles de fortificación distintos al estándar se estiman por proporción. NAN Prematuros usa la etiqueta de Nestlé Chile: 73 kcal/100 mL, preparada con 14,4 g de polvo en 90 mL de agua; otras versiones de PreNAN de 80 kcal (México, Centroamérica) tienen más calcio y fósforo. Solo se incluyen productos que encontré a la venta en Chile; para cualquier otro usa "Personalizado". Sin vitamina D cargada: Pregestimil, Nutramigen, Neocate, Alfamino y Althera clásica.</p>
 <p><b>Sales.</b> Fosfato monopotásico: 22,8% de fósforo y 1 mEq de potasio por mmol. Gluconato de calcio: 9,3% de calcio.</p>
-<p><b>Laboratorio.</b> Fósforo sérico &lt;4,5 mg/dL, calcio &lt;8 u &gt;11 mg/dL, FA &gt;500 y &gt;800 UI/L, PTH &gt;100 pg/mL, 25-OH vitamina D &lt;20 ng/mL y Ca/Cr urinario &lt;0,1 o &gt;1,2 mg/mg son umbrales orientativos: contrástalos con tu laboratorio y tu protocolo.</p>
+<p><b>Laboratorio.</b> Fósforo sérico &lt;4,5 mg/dL, calcio &lt;8 u &gt;11 mg/dL, FA &gt;500 y &gt;800 UI/L, PTH &gt;100 pg/mL, 25-OH vitamina D &lt;20 ng/mL y Ca/Cr urinario &lt;0,1 o &gt;1,2 mg/mg son umbrales orientativos. RTP = 1 − (fósforo urinario × creatinina sérica) / (fósforo sérico × creatinina urinaria): ≥95% se toma como retención renal de fósforo (déficit, se refuerza el fósforo) y &lt;85% con fósforo sérico bajo como pérdida renal (no se suma el extra de fósforo). Estos cortes de RTP los puse de memoria: contrástalos con tu protocolo: contrástalos con tu laboratorio y tu protocolo.</p>
 <p><b>Importante.</b> Es un apoyo para la decisión, no una indicación. No reemplaza el juicio clínico ni el protocolo de tu unidad. No incluye edad corregida.</p>
 </div></details></div>
 </main>
@@ -398,7 +403,9 @@ var SUP={
  sp:v=>{const u=$('usp').value,w=n('w')||1,dos=n('dos')||1,kc=n('kc')||150,g=n('gml')||20;return u==='sal'?v*0.2276/w:u==='ml'?v*dos*kc*0.2276/w:u==='gt'?v/g*dos*kc*0.2276/w:v},
  svd:v=>{const u=$('usv').value,w=n('w')||1,dos=n('dos')||1;return u==='uikg'?v*w:u==='gt'?v*dos*n('vdg'):u==='ml'?v*dos*n('vdm'):v}
 };
-function echoSup(){const w=n('w'),ca=n('sca'),p=n('sp'),d=n('svd'),uv=$('usv').value;
+function trpVal(){const sp=L('lph'),up=L('lup'),uc=L('lucr'),sc=L('lscr');if(!(sp>0&&up!==null&&uc>0&&sc!==null))return null;const v=(1-(up*sc)/(sp*uc))*100;return(v>100||v<0)?NaN:v}
+function echoTrp(){const v=trpVal(),e=$('trpq');if(v===null)e.textContent='Para calcular la RTP también se usa el fósforo sérico de arriba. Toma la orina y la sangre el mismo día.';else if(isNaN(v))e.textContent='Revisa los valores: la RTP debe quedar entre 0 y 100%.';else e.textContent=`RTP = ${f(v,0)}%. Esperado en prematuros con aporte suficiente: cerca de 85–95%. Sobre 95% sugiere déficit de fósforo; bajo 85% con fósforo sérico bajo sugiere pérdida renal.`}
+function echoSup(){echoTrp();const w=n('w'),ca=n('sca'),p=n('sp'),d=n('svd'),uv=$('usv').value;
  $('ecaq').textContent=$('uca').value==='mg'?'':`= ${f(ca,1)} mg de calcio elemental/kg/día (${f(ca*w,0)} mg/día)`;
  $('espq').textContent=$('usp').value==='mg'?'':`= ${f(p,1)} mg de fósforo elemental/kg/día (${f(p*w,0)} mg/día)`;
  let t=uv==='ui'?'':`= ${f(d,0)} UI/día (${f(w>0?d/w:0,0)} UI/kg/día)`;
@@ -437,14 +444,21 @@ function advise(o){
  if(uc!==null&&uc<0.1){dCa=true;fi.push('Calcio urinario bajo: sugiere déficit de calcio')}
  if(uc!==null&&uc>1.2){xCa=true;fi.push('Hipercalciuria: riesgo de nefrocalcinosis')}
  if(d!==null&&d<20)fi.push(`25-OH vitamina D baja (${d} ng/mL)`);
+ const trp=trpVal();let waste=false;
+ if(trp!==null&&isNaN(trp))fi.push('RTP: revisa los valores ingresados (resultado fuera de 0–100%)');
+ else if(trp!==null){const tt=f(trp,1)+'%';
+  if(trp>=95){dP=true;fi.push(`Reabsorción tubular de fósforo alta (${tt}): el riñón retiene fósforo, sugiere déficit`)}
+  else if(trp<85){if(ph!==null&&ph<4.5){waste=true;fi.push(`Reabsorción tubular de fósforo baja (${tt}) con fósforo sérico bajo: pérdida renal de fósforo`)}else fi.push(`Reabsorción tubular de fósforo baja (${tt})`)}
+  else fi.push(`Reabsorción tubular de fósforo normal (${tt})`)}
  let pat='';
- if(dP&&ptH)pat='Déficit mixto de calcio y fósforo: ajustar ambos manteniendo la relación Ca:P.';
+ if(waste)pat='Pérdida renal de fósforo: buscar la causa (PTH alta, diuréticos, tubulopatía) antes de subir solo el fósforo. Si la PTH está alta, priorizar calcio y vitamina D.';
+ else if(dP&&ptH)pat='Déficit mixto de calcio y fósforo: ajustar ambos manteniendo la relación Ca:P.';
  else if(dP)pat='Patrón de déficit de fósforo: priorizar fósforo. Con hipercalciuria o calcio alto, no agregar calcio.';
  else if(ptH||dCa)pat='Patrón de déficit de calcio (hiperparatiroidismo secundario): priorizar calcio y vitamina D.';
  else if(aH)pat='FA elevada con Ca y P sin alteración: repetir, medir GGT y bilirrubina directa (la colestasis también eleva la FA) y asegurar el aporte.';
  let aCa=Math.max(0,o.caR[0]-o.ca),aP=Math.max(0,o.pR[0]-o.p);
  if(dCa&&aCa<1)aCa=Math.min(20,Math.max(0,o.caR[1]-o.ca));
- if(dP&&aP<1)aP=Math.min(20,Math.max(0,o.pR[1]-o.p));
+ if(dP&&aP<1&&!waste)aP=Math.min(20,Math.max(0,o.pR[1]-o.p));
  if(xCa)aCa=0;
  const rm=t.r[1];
  if(o.ca+aCa>0&&(o.ca+aCa)/Math.max(o.p+aP,1e-9)>rm)aP=(o.ca+aCa)/rm-o.p;
@@ -568,14 +582,21 @@ function advise(o){
  if(uc!==null&&uc<0.1){dCa=true;fi.push('Calcio urinario bajo: sugiere déficit de calcio')}
  if(uc!==null&&uc>1.2){xCa=true;fi.push('Hipercalciuria: riesgo de nefrocalcinosis')}
  if(d!==null&&d<20)fi.push(`25-OH vitamina D baja (${d} ng/mL)`);
+ const trp=trpVal();let waste=false;
+ if(trp!==null&&isNaN(trp))fi.push('RTP: revisa los valores ingresados (resultado fuera de 0–100%)');
+ else if(trp!==null){const tt=f(trp,1)+'%';
+  if(trp>=95){dP=true;fi.push(`Reabsorción tubular de fósforo alta (${tt}): el riñón retiene fósforo, sugiere déficit`)}
+  else if(trp<85){if(ph!==null&&ph<4.5){waste=true;fi.push(`Reabsorción tubular de fósforo baja (${tt}) con fósforo sérico bajo: pérdida renal de fósforo`)}else fi.push(`Reabsorción tubular de fósforo baja (${tt})`)}
+  else fi.push(`Reabsorción tubular de fósforo normal (${tt})`)}
  let pat='';
- if(dP&&ptH)pat='Déficit mixto de calcio y fósforo: ajustar ambos manteniendo la relación Ca:P.';
+ if(waste)pat='Pérdida renal de fósforo: buscar la causa (PTH alta, diuréticos, tubulopatía) antes de subir solo el fósforo. Si la PTH está alta, priorizar calcio y vitamina D.';
+ else if(dP&&ptH)pat='Déficit mixto de calcio y fósforo: ajustar ambos manteniendo la relación Ca:P.';
  else if(dP)pat='Patrón de déficit de fósforo: priorizar fósforo. Con hipercalciuria o calcio alto, no agregar calcio.';
  else if(ptH||dCa)pat='Patrón de déficit de calcio (hiperparatiroidismo secundario): priorizar calcio y vitamina D.';
  else if(aH)pat='FA elevada con Ca y P sin alteración: repetir, medir GGT y bilirrubina directa (la colestasis también eleva la FA) y asegurar el aporte.';
  let aCa=Math.max(0,o.caR[0]-o.ca),aP=Math.max(0,o.pR[0]-o.p);
  if(dCa&&aCa<1)aCa=Math.min(20,Math.max(0,o.caR[1]-o.ca));
- if(dP&&aP<1)aP=Math.min(20,Math.max(0,o.pR[1]-o.p));
+ if(dP&&aP<1&&!waste)aP=Math.min(20,Math.max(0,o.pR[1]-o.p));
  if(xCa)aCa=0;
  const rm=t.r[1];
  if(o.ca+aCa>0&&(o.ca+aCa)/Math.max(o.p+aP,1e-9)>rm)aP=(o.ca+aCa)/rm-o.p;
